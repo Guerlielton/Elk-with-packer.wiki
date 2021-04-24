@@ -1,5 +1,5 @@
 # Stack Elk
-Projeto com hashicorp packer e terraform
+Projeto com hashicorp packer e terraform para criação da stack do elasticserch.
 
 Objetivo do projeto coletar informações de logs da própria instância que será criada como também coletar logs de outras instâncias sendo necessário a instalação do filebeat nas máquinas clientes ao servidor. 
 
