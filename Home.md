@@ -37,3 +37,7 @@ No terraform iremos trabalhar com arquivos na extensão .tf realizei a configura
 
 Com o terraform realizamos a construção de toda infra necessária para que nossa AMI criada pelo packer funcione corretamente.
 
+# ElasticSearch
+Após a criaçao da infra com o terraform apply iremos logar no painel do kibana com o ip público gerado no processo nesse ambiente definir uma política de acesso na criação do security group no terraform permitindo apenas meu ip público local o acesso ao painel do kibana.
+
+![](https://uploaddeimagens.com.br/images/003/211/921/original/logstash.png?1619306564)
