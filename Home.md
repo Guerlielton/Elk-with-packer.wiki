@@ -5,30 +5,30 @@ Objetivo do projeto coletar informações de logs da própria instância que ser
 
 Pré-requisitos para o projeto.
 
-- Packer
+- [Packer](https://www.packer.io/downloads)
 
-- Terraform
+- [Terraform](https://www.terraform.io/downloads.html)
 
-- Aws Cli
+- [Aws cli](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv1.html)
 
-Neste projeto estarei utilizando o packer e o terraform para criamos a imagem com o ELK, usando o packer iremos construir a imagem e instalar todos os componentes necessários para a stack do elasticsearch subir criando uma AMI Amazon machine image, depois com o terraform iremos construir toda a configuração de infra na aws.
-
-Aqui estão os link para instalação do [Packer](https://www.packer.io/downloads),[Terraform](https://www.terraform.io/downloads.html),[Aws cli](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv1.html) escolha o seu sistema operacional para instalação das ferramentas neste projeto utilizei o linux ubuntu 20.04 para todas as configurações.
+Escolha seu sistema operacional para instalação das ferramentas neste projeto utilizei o linux ubuntu 20.04 para todas as configurações.
 
 Após a instalação dos pacotes iremos seguir com o processo de configuração para o aws cli utilizando o comando 
-```aws configure``` ele irá solicitar o seu access key e secret access key e a região, caso a região não seja passada podemos definir em nosso código.
+```aws configure``` ele irá solicitar o seu aws access key e secret access key e a região, caso a região não seja passada podemos definir em nosso código.
 ```
 aws configure
 AWS Access Key ID [None]: AKIAIOSFODNN7EXAMPLE
 AWS Secret Access Key [None]: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
 ```
 Após estes parâmetros serem informados o packer e o terraform conseguirá trabalhar de forma que não precisaremos passar esses dados sensíveis direto em nosso código.
+
+Neste projeto estarei utilizando o packer e o terraform para criamos a imagem com o ELK, usando o packer iremos construir a imagem e instalar todos os componentes necessários para a stack do elasticsearch subir criando uma AMI Amazon machine image, depois com o terraform iremos construir toda a configuração de infra na aws.
+
+
 # Packer
 
-No packer iremos trabalhar com um arquivos .json nele iremos definir cada passo do nosso build como tipo da instância, nome, vpc e subnet, imagem base, dentro desse arquivo .json iremos definir o provisioners que será a parte que vai por a mão na massa dentro do código através dele iremos realizar a cópia dos arquivos,script de configuração que serão instalados na máquina remota, neste lab utilizei uma instância ```t2.micro``` da aws tive que adicionar um swap de memória para o Elk subir com uma performance um pouco melhor, o ideal seria utilizarmos uma instância ```t2.medium``` mas neste caso aproveitei os recursos de free tier da aws para o lab. Ainda no packer iremos construir um arquivo em shell script ele que será responsável por criar a nossa configuração dentro da máquina remota neste caso utilizei dois scripts um chamado ```install_elk.sh``` que realizar todo o processo de instalação da stack do elk e adição de swap para instância, já no script ```start_services.sh``` Ele realizará o processo de start dos serviços nesse dois scripts definimos os processos como usuário root para evitarmos qualquer erro na instalação chamada para esses scripts e definada dentro do arquivo .json citado ateriomente.
+No packer iremos trabalhar com arquivos .json nele iremos definir cada passo do nosso build como tipo da instância, nome, vpc e subnet, imagem base, dentro desse arquivo .json iremos definir o ```provisioners``` que será a parte que vai por a mão na massa dentro do código através dele iremos realizar a cópia dos arquivos e script de configuração que serão instalados na máquina remota, neste lab utilizei uma instância ```t2.micro``` da aws tive que adicionar um swap de memória para o Elk subir com uma performance um pouco melhor, o ideal seria utilizarmos uma instância ```t2.medium``` mas neste caso aproveitei os recursos de free tier da aws para o lab. Ainda no packer iremos construir dois arquivos em shell script que serão responsáveis por criar a nossa configuração dentro da máquina remota e inicializar os serviços neste caso utilizei scripts um chamado ```install_elk.sh``` que realizar todo o processo de instalação da stack do elk e adição de swap para instância, e outro script  com nome ```start_services.sh``` Ele realizará o processo de inicialização dos serviços, nesses scripts definir os processos como usuário root para evitarmos qualquer erro na instalação e a inicialização dos serviços, esses scripts ficam definidos dentro do arquivo .json na parte de ```provisioners```.
+
+Para construirmos a imagem iremos utilizar os seguintes comandos dentro da pasta onde se encontra os arquivos do packer. ``` ubuntu:/Packer$ packer init ``` o comando é usado para baixar os binários do plugin do Packer. Este é o primeiro comando que deve ser executado ao trabalhar com um modelo novo ou existente. Após isso utilizaremos o comando ``` ubuntu:/Packer$ packer build arquivo.json ``` ele será o responsável pela construção da nossa AMI na aws esse processo e um pouco demorado caso ocorra tudo certo dentro dos arquivos de configuração teremos sucesso na criação da nossa imagem e poderemos seguir para o próximos passo com o terraform, caso ocorra algum erro packer retornará o ponto onde a falha ocorreu para que possamos corrigir e seguir com o processo.
 
 # Terraform
-
-
-
-
