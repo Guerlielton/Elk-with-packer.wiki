@@ -1,7 +1,7 @@
 # Stack Elk
 Projeto com hashicorp packer e terraform para criação da stack do elasticserch.
 
-Objetivo do projeto coletar informações de logs da própria instância que será criada como também coletar logs de outras instâncias sendo necessário a instalação do filebeat nas máquinas clientes ao servidor. 
+Objetivo deste projeto coletar informações de logs da própria instância que será instalado o ELK como também coletar logs de outras instâncias sendo necessário a instalação do filebeat nas máquinas clientes deixarei um exemplo desta instalação com terraform. 
 
 Pré-requisitos para o projeto.
 
@@ -38,6 +38,15 @@ No terraform iremos trabalhar com arquivos na extensão .tf realizei a configura
 Com o terraform realizamos a construção de toda infra necessária para que nossa AMI criada pelo packer funcione corretamente.
 
 # ElasticSearch
-Após a criaçao da infra com o terraform apply iremos logar no painel do kibana com o ip público gerado no processo nesse ambiente definir uma política de acesso na criação do security group no terraform permitindo apenas meu ip público local o acesso ao painel do kibana.
+Após a criação da infra com o terraform apply iremos logar no painel do kibana com o ip público e a porta 5601 Ex: 192.168.2.10:5601 gerado no processo, nesse ambiente definir uma política de acesso na criação do security group no terraform permitindo apenas meu ip público local o acesso ao painel do kibana.
 
-![](https://uploaddeimagens.com.br/images/003/211/921/original/logstash.png?1619306564)
+![](https://uploaddeimagens.com.br/images/003/212/552/original/home_elastic.png?1619379583)
+
+Após o acesso iremos selecionar a opção ```Manage``` e iremos para próxima tela para criação do index. 
+
+![](https://uploaddeimagens.com.br/images/003/212/554/original/step1.png?1619379757)
+Nesta tela selecionaremos a opção ```Kibana Index Patterns```  e iremos escrever de acordo como na imagem ```logstash-*``` para que possamos pegar qualquer versão do logstash passaremos para próxima tela clicando em next step.
+![](https://uploaddeimagens.com.br/images/003/212/562/original/step2.png?1619380082)
+Neste passo iremos selecionar a opcao ```@timestamp``` e depois ```Create index pattern``` para finalizar o processo de criação dos index do Kibana e seguiremos para visualização dos logs na próxima tela.
+![](https://uploaddeimagens.com.br/images/003/212/573/original/LogEC2web.png?1619380556)
+Nesta tela iremos selecionar a opção Kibana e Discover e logo após selecionar nosso index criado nos passos anteriores esta opção se encontra no menu lateral, após isso iremos aguardar os logs das nossas instâncias serem carregados e assim finalizamos nosso processo de instalação.
