@@ -1,7 +1,7 @@
 # Stack Elk
 Projeto com hashicorp packer e terraform para criação da stack do elasticserch.
 
-Objetivo deste projeto e coletar informações de logs da própria instância que será instalado o ELK como também coletar logs de outras instâncias sendo necessário a instalação do filebeat nas máquinas clientes deixarei um exemplo desta instalação com terraform. 
+Objetivo deste projeto é coletar informações de logs da própria instância que será instalado o ELK como também coletar logs de outras instâncias sendo necessário a instalação do filebeat nas máquinas clientes deixarei um exemplo desta instalação com terraform. 
 
 Pré-requisitos para o projeto.
 
@@ -47,6 +47,9 @@ Após o acesso iremos selecionar a opção ```Manage``` e iremos para próxima t
 ![](https://uploaddeimagens.com.br/images/003/212/554/original/step1.png?1619379757)
 Nesta tela selecionaremos a opção ```Kibana Index Patterns```  e iremos escrever de acordo como na imagem ```logstash-*``` para que possamos pegar qualquer versão do logstash passaremos para próxima tela clicando em next step.
 ![](https://uploaddeimagens.com.br/images/003/212/562/original/step2.png?1619380082)
-Neste passo iremos selecionar a opcao ```@timestamp``` e depois ```Create index pattern``` para finalizar o processo de criação dos index do Kibana e seguiremos para visualização dos logs na próxima tela.
+Neste passo iremos selecionar a opção ```@timestamp``` e depois ```Create index pattern``` para finalizar o processo de criação dos index do Kibana e seguiremos para visualização dos logs na próxima tela.
 ![](https://uploaddeimagens.com.br/images/003/212/573/original/LogEC2web.png?1619380556)
 Nesta tela iremos selecionar a opção Kibana e Discover e logo após selecionar nosso index criado nos passos anteriores esta opção se encontra no menu lateral, após isso iremos aguardar os logs das nossas instâncias serem carregados e assim finalizamos nosso processo de instalação.
+
+
+
